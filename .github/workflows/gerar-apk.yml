@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       APP_URL: https://discador-igor.netlify.app/
-      APP_NOME: AGYWH DISCADOR
+      APP_NOME: HAWI DISCADOR
       APP_ID: br.com.rfi.discador
       VERSION_CODE: ${{ github.run_number }}
       TEM_CHAVE_LOJA: ${{ secrets.UPLOAD_PASS != '' }}
@@ -140,8 +140,8 @@ jobs:
           cat > $P/app/src/main/res/values/themes.xml <<'EOF'
           <resources>
               <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
-                  <item name="android:statusBarColor">#08246e</item>
-                  <item name="android:navigationBarColor">#f3f6fb</item>
+                  <item name="android:statusBarColor">#0F6B3D</item>
+                  <item name="android:navigationBarColor">#f2f7f4</item>
                   <item name="android:windowBackground">@android:color/white</item>
               </style>
           </resources>
@@ -209,7 +209,7 @@ jobs:
                       @Override
                       public void onPageFinished(WebView v, String u) {
                           v.evaluateJavascript(
-                              "(function(){document.title='AGYWH DISCADOR';document.querySelectorAll('.brand').forEach(function(h){h.textContent='AGYWH ';var sp=document.createElement('span');sp.textContent='DISCADOR';h.appendChild(sp)});if(window.__app)return;window.__app=2;" +
+                              "(function(){document.title='HAWI DISCADOR';if(window.__app)return;window.__app=2;" +
                               "var c=HTMLAnchorElement.prototype.click;" +
                               "HTMLAnchorElement.prototype.click=function(){" +
                               "if(this.download&&/^blob:/.test(this.href)){var n=this.download;" +
@@ -424,7 +424,7 @@ jobs:
           EOF
 
 
-      - name: Ícones (logo AGYWH DISCADOR, do site)
+      - name: Ícones (logo HAWI DISCADOR, do site)
         run: |
           set -e
           pip install --quiet pillow
@@ -454,7 +454,7 @@ jobs:
         run: |
           cd projeto
           gradle assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ../AGYWH-DISCADOR-${VERSION_CODE}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../HAWI-DISCADOR-${VERSION_CODE}.apk
 
       - name: Compilar pacote da Play Store (AAB)
         if: env.TEM_CHAVE_LOJA == 'true'
@@ -476,15 +476,15 @@ jobs:
           export UPLOAD_JKS="$PWD/chaves/upload.p12" UPLOAD_ALIAS=upload
           cd projeto
           gradle bundleRelease --no-daemon
-          cp app/build/outputs/bundle/release/app-release.aab ../AGYWH-DISCADOR-${VERSION_CODE}.aab
+          cp app/build/outputs/bundle/release/app-release.aab ../HAWI-DISCADOR-${VERSION_CODE}.aab
 
       - name: Publicar para download
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: AGYWH DISCADOR 1.0.${{ github.run_number }}
+          name: HAWI DISCADOR 1.0.${{ github.run_number }}
           body: "Baixe o arquivo .apk no celular Android e instale."
           files: |
-            AGYWH-DISCADOR-*.apk
-            AGYWH-DISCADOR-*.aab
+            HAWI-DISCADOR-*.apk
+            HAWI-DISCADOR-*.aab
             icone-loja-512.png
